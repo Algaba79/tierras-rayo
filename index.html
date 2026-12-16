@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Tierras, rayo y mástil (A20)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg">
+  <meta name="theme-color" content="#13294B">
+  <style>
+    body { font-family: system-ui, sans-serif; background: #F7F9FC; color: #1E293B; margin: 0; padding: 14px; }
+    header { background: #13294B; color: #fff; padding: 14px; border-radius: 10px; margin-bottom: 14px; }
+    header h1 { margin: 0; font-size: 1.15rem; }
+    header p { margin: 4px 0 0; font-size: 0.82rem; color: #F2B134; }
+    .card { background: #fff; border: 1px solid #CBD5E1; border-radius: 10px; padding: 14px; margin-bottom: 14px; }
+    h2 { margin-top: 0; font-size: 1rem; color: #13294B; border-bottom: 2px solid #E2E8F0; padding-bottom: 6px; }
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin-top: 8px; }
+    input, select { width: 100%; padding: 8px; margin-top: 4px; border: 1px solid #94A3B8; border-radius: 6px; box-sizing: border-box; }
+    button { width: 100%; background: #13294B; color: #fff; border: none; padding: 10px; border-radius: 8px; font-weight: 700; margin-top: 12px; cursor: pointer; }
+    .res { background: #F1F5F9; border-left: 4px solid #13294B; padding: 10px; margin-top: 10px; border-radius: 6px; font-size: 0.88rem; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Tierras, rayo y mástil · A20</h1>
+    <p>Sistemas de Radiocomunicaciones · CFGS STI</p>
+  </header>
+
+  <section class="card">
+    <h2>1. Red de tierras y sobretensión por rayo</h2>
+    <div class="grid-2">
+      <div><label>Distancia torre-caseta (m)</label><input id="distancia" type="number" value="8" step="0.5"></div>
+      <div><label>Nivel freático (m)</label><input id="freatico" type="number" value="15" step="0.5"></div>
+    </div>
+    <div class="grid-2">
+      <div>
+        <label>Tipo de terreno</label>
+        <select id="terreno">
+          <option value="arenoso" selected>Arenoso (alta ρ)</option>
+          <option value="rocoso">Rocoso (muy alta ρ)</option>
+          <option value="vegetal">Tierra vegetal (media ρ)</option>
+          <option value="arcilloso">Arcilloso (baja ρ)</option>
+        </select>
+      </div>
+      <div>
+        <label>Acometida eléctrica</label>
+        <select id="acometida">
+          <option value="aerea" selected>Aérea</option>
+          <option value="subterranea">Subterránea</option>
+        </select>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div><label>Corriente de rayo (kA)</label><input id="corriente" type="number" value="50"></div>
+      <div><label>Resistencia tierra (Ω)</label><input id="resistencia" type="number" value="10" step="0.5"></div>
+    </div>
+    <button onclick="actualizarCalculosTierras()">Calcular Tierras y Rayo</button>
+
+    <div class="res"><strong>Anillos:</strong> <span id="out-anillos"></span></div>
+    <div class="res"><strong>Picas:</strong> <span id="out-picas"></span></div>
+    <div class="res"><strong>Sobretensión rayo:</strong> <span id="out-tension"></span></div>
+    <div class="res"><strong>Protectores (ITC-BT-23):</strong> <span id="out-protectores"></span></div>
+    <div id="contenedor-svg" style="margin-top:10px;"></div>
+  </section>
+
+  <section class="card">
+    <h2>2. Momento flector del mástil (Nivel 2)</h2>
+    <div class="grid-2">
+      <div><label>Antena 1 · Fuerza (N)</label><input id="f1" type="number" value="80"></div>
+      <div><label>Antena 1 · Altura (m)</label><input id="h1" type="number" value="3" step="0.1"></div>
+    </div>
+    <div class="grid-2">
+      <div><label>Antena 2 · Fuerza (N)</label><input id="f2" type="number" value="120"></div>
+      <div><label>Antena 2 · Altura (m)</label><input id="h2" type="number" value="1.8" step="0.1"></div>
+    </div>
+    <div class="grid-2">
+      <div><label>Antena 3 · Fuerza (N)</label><input id="f3" type="number" value="0"></div>
+      <div><label>Antena 3 · Altura (m)</label><input id="h3" type="number" value="0" step="0.1"></div>
+    </div>
+    <label>Momento admisible del mástil (N·m)</label>
+    <input id="m-adm" type="number" value="600">
+    <button onclick="actualizarCalculosMastil()">Calcular Momento Flector</button>
+    <div class="res" id="out-mastil"></div>
+  </section>
+
+  <script src="calculos.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
