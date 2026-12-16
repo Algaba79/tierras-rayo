@@ -1,0 +1,18 @@
+{
+  "name": "Tierras, rayo y mástil",
+  "short_name": "Tierras",
+  "description": "Puesta a tierra, rayo y momento flector (Actividad A20)",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F7F9FC",
+  "theme_color": "#13294B",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
